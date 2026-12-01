@@ -41,8 +41,10 @@ public void main() throws IOException {
         }
     }
 
-    long thing = problemSolver(data);
-    System.out.println(thing);
+    long part1 = problemSolver(data);
+    long part2 = problemSolverPart2(data);
+    System.out.println("Part 1: " + part1);
+    System.out.println("part 2: " + part2);
 }
 
 
@@ -85,4 +87,45 @@ public static List<Integer> getTop3Keys(Map<Integer, Integer> map) {
     if (third != null) top3.add(third.getKey());
 
     return top3;
+}
+
+public int problemSolverPart2(List<Integer> data) {
+    HashMap<Integer, Integer> answerHash = new HashMap<>();
+    for (int i = 0; i < data.size(); i++) {
+        answerHash.put(data.get(i), answerHash.getOrDefault(data.get(i), 0) + 1);
+    }
+    List<Integer> answerList = getBottom3Keys(answerHash);
+    int answer = 1;
+    for (int i = 0; i < answerList.size(); i++){
+        answer *= answerList.get(i);
+    }
+    return answer; // placeholder
+}
+
+public static List<Integer> getBottom3Keys(Map<Integer, Integer> map) {
+    Map.Entry<Integer, Integer> first = null;
+    Map.Entry<Integer, Integer> second = null;
+    Map.Entry<Integer, Integer> third = null;
+
+    for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+        int val = entry.getValue();
+
+        if (first == null || val < first.getValue()) {
+            third = second;
+            second = first;
+            first = entry;
+        } else if (second == null || val < second.getValue()) {
+            third = second;
+            second = entry;
+        } else if (third == null || val < third.getValue()) {
+            third = entry;
+        }
+    }
+
+    List<Integer> bottom3 = new ArrayList<>(3);
+    if (first != null) bottom3.add(first.getKey());
+    if (second != null) bottom3.add(second.getKey());
+    if (third != null) bottom3.add(third.getKey());
+
+    return bottom3;
 }
