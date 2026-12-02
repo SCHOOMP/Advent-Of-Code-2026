@@ -47,7 +47,7 @@ public void main() throws IOException {
     System.out.println("part 2: " + part2);
 }
 
-
+//Time 35 mins to solve
 public int problemSolver(List<Integer> data) {
     HashMap<Integer, Integer> answerHash = new HashMap<>();
     for (int i = 0; i < data.size(); i++) {
@@ -89,6 +89,8 @@ public static List<Integer> getTop3Keys(Map<Integer, Integer> map) {
     return top3;
 }
 
+
+//Time 10 Mins to solve
 public int problemSolverPart2(List<Integer> data) {
     HashMap<Integer, Integer> answerHash = new HashMap<>();
     for (int i = 0; i < data.size(); i++) {
